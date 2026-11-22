@@ -66,9 +66,11 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
+        // patterns: Vercel gives every deployment (preview) its own URL
+        configuration.setAllowedOriginPatterns(List.of(
                 "http://localhost:5173",
-                "https://mofawid-front-end-v8c4.vercel.app"
+                "https://mofawid-front-end-v8c4.vercel.app",
+                "https://mofawid-front-end-v8c4-*-samihadi120-3076s-projects.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(

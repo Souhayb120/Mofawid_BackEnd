@@ -1,6 +1,8 @@
 package com.example.mofawid.services.ServicesImpl;
 
 
+import com.example.mofawid.DTO.UserDTO.PasswordChangeDTO;
+import com.example.mofawid.DTO.UserDTO.ProfileUpdateDTO;
 import com.example.mofawid.DTO.UserDTO.UserRegisterDTO;
 import com.example.mofawid.DTO.UserDTO.UserResposeDTO;
 import com.example.mofawid.DTO.UserDTO.UserUpdateDTO;
@@ -171,6 +173,55 @@ public class UserServiceImpl implements UserService {
                         new ResourceNotFoundException("User not found"));
 
         userRepository.delete(user);
+    }
+
+    // ------------------- profile of the logged-in user -------------------
+
+    @Transactional(readOnly = true)
+    @Override
+    public UserResposeDTO getMyProfile() {
+
+        // always the current user: no id in the request, so nobody can read another profile
+        return userMapper.toResponseDto(getCurrentUser());
+    }
+
+    @Transactional
+    @Override
+    public UserResposeDTO updateMyProfile(ProfileUpdateDTO dto) {
+
+        User user = getCurrentUser();
+
+        // the email must stay unique (it is unique in the database too)
+        userRepository.findByEmail(dto.getEmail())
+                .filter(other -> !other.getId().equals(user.getId()))
+                .ifPresent(other -> {
+                    throw new BadRequestException("Email already exists");
+                });
+
+        user.setEmail(dto.getEmail());
+        user.setNom(dto.getNom());
+        user.setPrenom(dto.getPrenom());
+        user.setPhone(dto.getPhone());
+
+        return userMapper.toResponseDto(userRepository.save(user));
+    }
+
+    @Transactional
+    @Override
+    public void changeMyPassword(PasswordChangeDTO dto) {
+
+        User user = getCurrentUser();
+
+        if (!passwordEncoder.matches(dto.getCurrentPassword(), user.getPassword())) {
+            throw new BadRequestException("Current password is incorrect");
+        }
+
+        if (passwordEncoder.matches(dto.getNewPassword(), user.getPassword())) {
+            throw new BadRequestException("The new password must be different from the current one");
+        }
+
+        user.setPassword(passwordEncoder.encode(dto.getNewPassword()));
+        userRepository.save(user);
     }
 
 

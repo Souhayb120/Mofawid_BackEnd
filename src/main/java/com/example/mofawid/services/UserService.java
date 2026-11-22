@@ -1,5 +1,7 @@
 package com.example.mofawid.services;
 
+import com.example.mofawid.DTO.UserDTO.PasswordChangeDTO;
+import com.example.mofawid.DTO.UserDTO.ProfileUpdateDTO;
 import com.example.mofawid.DTO.UserDTO.UserRegisterDTO;
 import com.example.mofawid.DTO.UserDTO.UserResposeDTO;
 import com.example.mofawid.DTO.UserDTO.UserUpdateDTO;
@@ -18,4 +20,11 @@ public interface UserService {
     UserResposeDTO updateUser(UUID id, UserUpdateDTO dto);
 
     void deleteUser(UUID id);
+
+    // profile of the logged-in user (any role)
+    UserResposeDTO getMyProfile();
+
+    UserResposeDTO updateMyProfile(ProfileUpdateDTO dto);
+
+    void changeMyPassword(PasswordChangeDTO dto);
 }

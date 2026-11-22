@@ -1,5 +1,7 @@
 package com.example.mofawid.controllers;
 
+import com.example.mofawid.DTO.UserDTO.PasswordChangeDTO;
+import com.example.mofawid.DTO.UserDTO.ProfileUpdateDTO;
 import com.example.mofawid.DTO.UserDTO.UserRegisterDTO;
 import com.example.mofawid.DTO.UserDTO.UserResposeDTO;
 import com.example.mofawid.DTO.UserDTO.UserUpdateDTO;
@@ -30,6 +32,35 @@ public class UserController {
         return ResponseEntity.ok(
                 userService.createUser(dto)
         );
+    }
+
+    // ----- my profile: every role, always the logged-in user -----
+
+    @GetMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<UserResposeDTO> getMyProfile() {
+        return ResponseEntity.ok(
+                userService.getMyProfile()
+        );
+    }
+
+    @PutMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<UserResposeDTO> updateMyProfile(
+            @Valid @RequestBody ProfileUpdateDTO dto
+    ) {
+        return ResponseEntity.ok(
+                userService.updateMyProfile(dto)
+        );
+    }
+
+    @PutMapping("/me/password")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<Void> changeMyPassword(
+            @Valid @RequestBody PasswordChangeDTO dto
+    ) {
+        userService.changeMyPassword(dto);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")

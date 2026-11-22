@@ -24,6 +24,9 @@ public class UserResposeDTO {
 
     private Role role;
 
+    // name of the user's office (null for the super admin)
+    private String tenantName;
+
     private String licenceNumber;
 
     private Instant createdAt;

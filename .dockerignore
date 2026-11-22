@@ -1,0 +1,9 @@
+# keep secrets and local files out of the Docker build
+.env
+.env.*
+target/
+.git/
+.idea/
+.claude/
+docs/
+*.stackdump

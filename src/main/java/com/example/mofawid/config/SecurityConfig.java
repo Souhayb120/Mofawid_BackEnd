@@ -68,7 +68,7 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5173",
-                "https://hussier.onrender.com"
+                "https://mofawid-front-end-v8c4.vercel.app"
         ));
 
         configuration.setAllowedMethods(List.of(

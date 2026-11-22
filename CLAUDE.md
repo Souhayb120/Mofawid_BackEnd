@@ -68,3 +68,25 @@ Cross-cutting rules you need to know before changing a service:
 - The owner is a junior Spring developer. Write plain, simple code that matches the existing style: constructor injection, short `//` comments, no clever abstractions. Explain big changes before making them.
 - Real huissier reports in `C:\Users\Souhayb\Desktop\hussier_rapports` contain personal data. Use them only to understand the document formats. Never use them in tests, demos or seed data; use invented data.
 - `docs/` holds planning notes in French (for example `docs/Mofawid_Suivi_Procedures_Plan.md`).
+
+## Project status (last updated 2026-11-02)
+
+Done and pushed:
+- Back `868fb5d`: case delete removes all children (refused if an APPROVED document exists), the assistant can read `/api/missions/by-case`, `CaseDeleteTest`, Flyway off, JWT 1 day, this file.
+- Front `a53ec0c`: dark mode (Tailwind colors = CSS variables in `src/styles/index.css`, `src/lib/theme.ts`), case progress stepper + "next step" (`CaseProgress.tsx`), create a mission from the case, simpler document row actions, AI type suggested from the last visit.
+
+Next UI ideas (agreed, not started), in this order:
+1. Ctrl+K quick search in the top bar (`api.cases.list` with `search`).
+2. Dashboard cards open filtered lists (`?status=` read by CasesPage / MissionsPage); calmer 0 cards.
+3. Field card for the collaborateur: target name, address, Call (`tel:`), Maps, using 3 new fields on `MissionResponseDTO` filled from the TARGET party. Plus: refuse to finish a mission with no delivery attempt (front + back).
+4. Case tab counts (`TabItem.count`), a grey delete icon that turns red on hover, `title` on truncated text.
+
+Open points:
+- Keep the Flyway dependency (disabled) or remove it?
+- `docs/` (French planning notes) is not committed.
+- Before real use: remove the demo passwords from the login page and the hard-coded super admin password.
+
+Gotchas:
+- Restart `npm run dev` after editing `tailwind.config.js`.
+- Writing to Aiven from Claude gets blocked, so give the SQL to the user to run.
+- Demo accounts for testing: `admin.demo`, `assistant.demo`, `collab.ahmed`. UI checks use headless Edge (no Python on this PC; use Node for scripts).
